@@ -38,7 +38,7 @@ source "${bin}/../lib/escape.sh"
 # --- Helpers ---------------------------------------------------------------- #
 
 extend_list() {
-	if [ -z "$1" ]; then
+	if [[ -z $1 ]]; then
 		echo "$2"
 	else
 		echo "$1,$2"
@@ -55,7 +55,7 @@ add_to_table() {
 	old_version="$(escape_markdown_table_pipes "${old_version}")"
 	new_version="$(escape_markdown_table_pipes "${new_version}")"
 
-	if [ -z "${table}" ]; then
+	if [[ -z ${table} ]]; then
 		echo '|Tool|Old Version|New Version|'
 		echo '|---|---|---|'
 	else
@@ -141,7 +141,7 @@ while read -r line; do
 		current_version="$(echo "${line}" | awk '{print $2}')"
 		debug "${tool} current: ${current_version}, latest: ${latest_version}"
 
-		if [ "${current_version}" != "${latest_version}" ]; then
+		if [[ ${current_version} != "${latest_version}" ]]; then
 			info "update available for ${tool}"
 
 			if [[ -n ${skips} ]]; then
@@ -158,7 +158,7 @@ while read -r line; do
 						version="$(echo "${line}" | awk '{print $2}')"
 						debug "found skip mandate for ${name}@${version}"
 
-						if [ "${name}" == "${tool}" ] && [ "${version}" == "${latest_version}" ]; then
+						if [[ ${name} == "${tool}" ]] && [[ ${version} == "${latest_version}" ]]; then
 							info "skipping ${name}@${version} because it is in the skip input"
 							continue 2
 						fi
@@ -195,7 +195,7 @@ while read -r line; do
 			updated_new_versions="$(extend_list "${updated_new_versions}" "${latest_version}")"
 			set_output "${output_name_updated_new_versions}" "${updated_new_versions}"
 
-			if [ "${remaining_capacity}" -eq 0 ]; then
+			if [[ ${remaining_capacity} -eq 0 ]]; then
 				info "finished updating after ${max_capacity} update(s)"
 				break
 			fi

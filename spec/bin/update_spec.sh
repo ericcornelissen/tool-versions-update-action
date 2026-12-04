@@ -40,6 +40,9 @@ Describe 'bin/update.sh'
 				'shfmt')
 					echo '3.7.0'
 					;;
+				*)
+					exit 127
+					;;
 			esac
 			;;
 		'set')

@@ -38,9 +38,9 @@ while read -r line; do
 		asdf plugin add "${name}" "${url}" &>/dev/null
 
 		result=$?
-		if [ "${result}" -eq 0 ]; then
+		if [[ ${result} -eq 0 ]]; then
 			info "plugin ${name} installed"
-		elif [ "${result}" -eq 2 ]; then
+		elif [[ ${result} -eq 2 ]]; then
 			info "plugin ${name} already installed"
 		else
 			info "plugin ${name} could not be installed"
