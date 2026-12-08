@@ -16,11 +16,25 @@ Versioning].
 
 ### `tool-versions-update-action/commit`
 
-- Bump `stefanzweifel/git-auto-commit-action` from v7.2.1 to v7.3.0
+- _No changes yet._
 
 ### `tool-versions-update-action/pr`
 
 - _No changes yet._
+
+## [2.2.5] - 2026-12-08
+
+### `tool-versions-update-action`
+
+- _Version bump only._
+
+### `tool-versions-update-action/commit`
+
+- Bump `stefanzweifel/git-auto-commit-action` from v7.2.1 to v7.3.0
+
+### `tool-versions-update-action/pr`
+
+- _Version bump only._
 
 ## [2.2.4] - 2026-11-11
 
