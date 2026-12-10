@@ -169,7 +169,7 @@ runs:
     - name: Create commit
       if: ${{ steps.update.outputs.updated-count != '0' }}
       id: create-commit
-      uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # pin@v7
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # pin@v7
       with:
         skip_dirty_check: false
 
