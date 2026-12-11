@@ -851,6 +851,51 @@ Describe 'bin/update.sh'
 				The file "${GITHUB_OUTPUT}" should satisfy contents "$(snapshot_outputs)"
 			End
 		End
+
+		Describe 'latest could not be obtained four times'
+			snapshot_stdout() {
+				%text
+				#|::debug::initializing outputs to their default value
+				#|::debug::checking if .tool-versions file exists
+				#|::debug::no exclusions configured
+				#|::debug::no inclusions configured
+				#|::debug::no skips configured
+				#|::group::Updating tools
+				#|::debug::starting with update capacity: 0
+				#|::debug::processing line ('shellcheck 0.8.0')
+				#|evaluating shellcheck...
+				#|::warning::could not get latest version for shellcheck, retrying in 15s (1/3)...
+				#|::warning::could not get latest version for shellcheck, retrying in 45s (2/3)...
+				#|::warning::could not get latest version for shellcheck, retrying in 90s (3/3)...
+				#|::error::could not get latest version for shellcheck
+				#|::endgroup::
+			}
+
+			Mock asdf
+				case "$1" in
+				'latest')
+					attempt=$(cat '.attempt')
+					if (( attempt < 4 )); then
+						echo $((attempt + 1)) >'.attempt'
+						exit 1
+					else
+						echo '0.9.0'
+					fi
+					;;
+				'set')
+					;;
+				*)
+					exit 127
+					;;
+				esac
+			End
+
+			It 'succeeds'
+				When run script bin/update.sh
+				The status should equal 1
+				The output should equal "$(snapshot_stdout)"
+			End
+		End
 	End
 
 	Describe 'asdf failure'
