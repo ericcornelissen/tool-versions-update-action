@@ -12,15 +12,19 @@ Versioning].
 
 ### `tool-versions-update-action`
 
-- _No changes yet._
+- Increase delay for retrying to obtain the latest version of a tool.
+- Fix log group when tool version cannot be obtained after 3 tries.
 
 ### `tool-versions-update-action/commit`
 
 - Bump `stefanzweifel/git-auto-commit-action` from v7.3.0 to v7.3.1.
+- Increase delay for retrying to obtain the latest version of a tool.
+- Fix log group when tool version cannot be obtained after 3 tries.
 
 ### `tool-versions-update-action/pr`
 
-- _No changes yet._
+- Increase delay for retrying to obtain the latest version of a tool.
+- Fix log group when tool version cannot be obtained after 3 tries.
 
 ## [2.2.5] - 2026-12-08
 

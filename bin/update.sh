@@ -17,7 +17,7 @@ output_name_updated_tools="updated-tools"
 output_name_updated_old_versions="updated-old-versions"
 output_name_updated_new_versions="updated-new-versions"
 output_name_updated_tools_table="updated-tools-table"
-retry_delay=${retry_delay:-15}
+retry_delays=(15 45 90)
 
 ## State
 remaining_capacity=${max_capacity}
@@ -130,12 +130,15 @@ while read -r line; do
 		until latest_version="$(asdf latest "${tool}")"; do
 			if ((attempt >= 3)); then
 				error "could not get latest version for ${tool}"
+				group_end
 				exit 1
 			fi
 
+			delay=$((retry_delays[attempt]))
 			((attempt++))
-			warn "could not get latest version for ${tool}, retrying (${attempt}/3)..."
-			sleep "$((attempt * retry_delay))"
+
+			warn "could not get latest version for ${tool}, retrying in ${delay}s (${attempt}/3)..."
+			sleep "${test_delay:-${delay}}"
 		done
 
 		current_version="$(echo "${line}" | awk '{print $2}')"
