@@ -97,11 +97,11 @@ sast-ades: # v26.03.0
 		./pr/action.yml \
 		./action.yml
 
-sast-zizmor: # v1.26.1
+sast-zizmor: # v1.33.1
 	@$(CONTAINER_ENGINE) run \
 		--rm \
 		--volume $(shell pwd):/src \
-		ghcr.io/zizmorcore/zizmor@sha256:d1117e5dbd9ee4970644067b534ab6ab50371f3c6f7f4d05446eb603a6e78f48 \
+		ghcr.io/zizmorcore/zizmor@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 \
 		--config /src/.zizmor.yml \
 		--pedantic \
 		/src/commit/action.yml \
