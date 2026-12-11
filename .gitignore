@@ -45,7 +45,7 @@
 !/.github/
 /.github/**
 !/.github/codeql.yml
-!/.github/dependabot.yml
+!/.github/renovate.json
 !/.github/workflows
 /.github/workflows/**
 !/.github/workflows/*.yml
