@@ -19,7 +19,7 @@ jobs:
       - name: Install tooling
         uses: asdf-vm/actions/install@v4.0.1
       - name: Lint
-        run: make lint-ci
+        run: make check-ci
   dev-img:
     name: Development image
     runs-on: ubuntu-26.04
@@ -31,7 +31,7 @@ jobs:
       - name: Install tooling
         uses: asdf-vm/actions/install@v4.0.1
       - name: Lint
-        run: make lint-container
+        run: make check-container
       - name: Build
         run: make dev-img
   sast:
@@ -44,25 +44,6 @@ jobs:
           persist-credentials: false
       - name: Static application security testing
         run: make sast
-  semgrep:
-    name: Semgrep
-    runs-on: ubuntu-26.04
-    permissions:
-      security-events: write # To upload SARIF results
-    container:
-      image: semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Perform Semgrep analysis
-        run: semgrep --sarif --output semgrep.sarif
-      - name: Upload Semgrep report to GitHub
-        uses: github/codeql-action/upload-sarif@v4.39.0
-        if: ${{ failure() || success() }}
-        with:
-          sarif_file: semgrep.sarif
   shell:
     name: Shell scripts
     runs-on: ubuntu-26.04
@@ -74,7 +55,7 @@ jobs:
       - name: Install tooling
         uses: asdf-vm/actions/install@v4.0.1
       - name: Lint
-        run: make lint-sh
+        run: make check-sh
       - name: Format
         run: make format-check
   yaml:
@@ -88,4 +69,4 @@ jobs:
       - name: Install tooling
         uses: asdf-vm/actions/install@v4.0.1
       - name: Lint
-        run: make lint-yml
+        run: make check-yml
