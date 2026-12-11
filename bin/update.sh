@@ -130,6 +130,7 @@ while read -r line; do
 		until latest_version="$(asdf latest "${tool}")"; do
 			if ((attempt >= 3)); then
 				error "could not get latest version for ${tool}"
+				group_end
 				exit 1
 			fi
 
