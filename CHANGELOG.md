@@ -23,6 +23,7 @@ Versioning].
 
 ### `tool-versions-update-action/pr`
 
+- Bump `peter-evans/create-pull-request` from v8.1.3 to v8.1.4.
 - Increase delay for retrying to obtain the latest version of a tool.
 - Fix log group when tool version cannot be obtained after 3 tries.
 
