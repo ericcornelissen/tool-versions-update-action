@@ -6,7 +6,6 @@ workflows:
     '.github/workflows/check.yml':
         - 'actions/checkout@v7.0.1'
         - 'asdf-vm/actions@v4.0.1'
-        - 'github/codeql-action@v4.39.0'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.0'

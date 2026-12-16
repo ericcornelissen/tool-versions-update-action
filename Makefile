@@ -66,23 +66,23 @@ help: ## Show this help message
 		printf "  \033[36m%-30s\033[0m %s\n", $$1, $$NF \
 	}' $(MAKEFILE_LIST)
 
-.PHONY: lint lint-ci lint-container lint-sh lint-yml
-lint: lint-ci lint-container lint-sh lint-yml ## Run lint-*
+.PHONY: check check-ci check-container check-sh check-yml
+check: check-ci check-container check-sh check-yml ## Run check-*
 
-lint-ci: $(ASDF) ## Lint CI workflow files
+check-ci: $(ASDF) ## Check CI workflow files
 	@SHELLCHECK_OPTS=$(SHELLCHECK_OPTS) \
 		actionlint \
 		-config-file .actionlint.yml
 
-lint-container: $(ASDF) ## Lint the Containerfile
+check-container: $(ASDF) ## Check the Containerfile
 	@hadolint Containerfile.dev
 
-lint-sh: $(ASDF) ## Lint shell scripts
+check-sh: $(ASDF) ## Check shell scripts
 	@SHELLCHECK_OPTS=$(SHELLCHECK_OPTS) \
 		shellcheck \
 		$(SHELL_SCRIPTS) $(SPEC_SCRIPTS)
 
-lint-yml: $(ASDF) ## Lint YAML files
+check-yml: $(ASDF) ## Check YAML files
 	@yamllint -c .yamllint.yml .
 
 .PHONY: sast
@@ -97,11 +97,11 @@ sast-ades: # v26.03.0
 		./pr/action.yml \
 		./action.yml
 
-sast-zizmor: # v1.26.1
+sast-zizmor: # v1.33.1
 	@$(CONTAINER_ENGINE) run \
 		--rm \
 		--volume $(shell pwd):/src \
-		ghcr.io/zizmorcore/zizmor@sha256:d1117e5dbd9ee4970644067b534ab6ab50371f3c6f7f4d05446eb603a6e78f48 \
+		ghcr.io/zizmorcore/zizmor@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 \
 		--config /src/.zizmor.yml \
 		--pedantic \
 		/src/commit/action.yml \
@@ -129,7 +129,7 @@ update-actions: ## Update (and pin) all actions used by these actions
 		"commit/action.yml" "pr/action.yml" "action.yml"
 
 .PHONY: verify
-verify: format-check lint test ## Verify project is in a good state
+verify: format-check check test ## Verify project is in a good state
 
 ################################################################################
 ### Targets ####################################################################
