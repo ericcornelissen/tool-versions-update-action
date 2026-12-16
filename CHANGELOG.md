@@ -12,6 +12,20 @@ Versioning].
 
 ### `tool-versions-update-action`
 
+- _No changes yet._
+
+### `tool-versions-update-action/commit`
+
+- _No changes yet._
+
+### `tool-versions-update-action/pr`
+
+- _No changes yet._
+
+## [2.2.6] - 2026-12-16
+
+### `tool-versions-update-action`
+
 - Increase delay for retrying to obtain the latest version of a tool.
 - Fix log group when tool version cannot be obtained after 3 tries.
 
