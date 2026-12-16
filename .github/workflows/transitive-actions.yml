@@ -38,11 +38,13 @@ jobs:
             exit 0
           fi
 
+          gh actions-lock
+
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
 
           git checkout -B 'action-deps-update'
-          git add 'commit/action.yml' 'pr/action.yml' 'action.yml'
+          git add '.github/workflows/actions.lock' 'commit/action.yml' 'pr/action.yml' 'action.yml'
           git commit --message 'Update composite action dependencies'
 
           git remote set-url 'origin' "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}"
