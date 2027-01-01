@@ -121,7 +121,7 @@ update-actions: ## Update (and pin) all actions used by these actions
 		--name "tool-versions-update-action-update-actions" \
 		--entrypoint "npx" \
 		--env "GH_ADMIN_TOKEN" \
-		"node:current-alpine" \
+		"docker.io/node:current-alpine" \
 		\
 		"--update-notifier=false" \
 		"--yes" \
