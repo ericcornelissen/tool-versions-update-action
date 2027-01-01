@@ -112,9 +112,6 @@ found in this file (using v2.3.4 as an example):
    title should be "Release {_version_}" (e.g. "Release v2.3.4"). The release
    text should be identical.
 
-   Ensure the version is published to the [GitHub Marketplace] as well.
-
 [git tag]: https://git-scm.com/book/en/v2/Git-Basics-Tagging
-[github marketplace]: https://github.com/marketplace
 [github release]: https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
 [semantic versioning]: https://semver.org/spec/v2.0.0.html

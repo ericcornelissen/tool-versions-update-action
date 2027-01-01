@@ -3,16 +3,18 @@
   "labels": ["dependencies"],
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
-      "addLabels": ["ci/cd"],
-      "schedule": "* 1-3 * * 1-5",
+      "matchManagers": ["asdf"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "schedule": "* 0-4 * * 1-5",
       "minimumReleaseAge": "7 days",
       "prConcurrentLimit": 1
     },
     {
-      "matchManagers": ["dockerfile"],
-      "addLabels": [],
-      "schedule": "* 1-3 * * 1-5",
+      "matchManagers": ["github-actions"],
+      "schedule": "* 0-4 * * 1-5",
       "minimumReleaseAge": "7 days",
       "prConcurrentLimit": 1
     }

@@ -6,7 +6,6 @@ workflows:
     '.github/workflows/check.yml':
         - 'actions/checkout@v7.0.1'
         - 'asdf-vm/actions@v4.0.1'
-        - 'github/codeql-action@v4.39.7'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.7'
@@ -18,6 +17,7 @@ workflows:
         - 'asdf-vm/actions@v4.0.1'
     '.github/workflows/tooling.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.5.0'
         - 'asdf-vm/actions@b7bcd026f18772e44fe1026d729e1611cc435d47'
         - 'peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03'
