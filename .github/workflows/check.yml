@@ -30,7 +30,7 @@ jobs:
       - name: Check
         env:
           WHAT: ${{ matrix.what }}
-        run: npm run "check:${WHAT}"
+        run: npm run "check-${WHAT}"
   dev-img:
     name: Development image
     runs-on: ubuntu-26.04
