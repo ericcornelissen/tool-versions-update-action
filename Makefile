@@ -51,12 +51,9 @@ dev-env: dev-img ## Run an ephemeral development environment container
 
 dev-img: $(DEV_IMG) ## Build a development environment container image
 
-.PHONY: format format-check
+.PHONY: format
 format: $(ASDF) ## Format the source code
 	@shfmt --simplify --write $(SHELL_SCRIPTS)
-
-format-check: $(ASDF) ## Check the source code formatting
-	@shfmt --diff $(SHELL_SCRIPTS)
 
 .PHONY: help
 help: ## Show this help message
@@ -66,8 +63,8 @@ help: ## Show this help message
 		printf "  \033[36m%-30s\033[0m %s\n", $$1, $$NF \
 	}' $(MAKEFILE_LIST)
 
-.PHONY: check check-ci check-container check-sh check-yml
-check: check-ci check-container check-sh check-yml ## Run check-*
+.PHONY: check check-ci check-container check-formatting check-sh check-yml
+check: check-ci check-container check-formatting check-sh check-yml ## Run check-*
 
 check-ci: $(ASDF) ## Check CI workflow files
 	@SHELLCHECK_OPTS=$(SHELLCHECK_OPTS) \
@@ -76,6 +73,9 @@ check-ci: $(ASDF) ## Check CI workflow files
 
 check-container: $(ASDF) ## Check the Containerfile
 	@hadolint Containerfile.dev
+
+check-formatting: $(ASDF) ## Check the source code formatting
+	@shfmt --diff $(SHELL_SCRIPTS)
 
 check-sh: $(ASDF) ## Check shell scripts
 	@SHELLCHECK_OPTS=$(SHELLCHECK_OPTS) \
@@ -129,7 +129,7 @@ update-actions: ## Update (and pin) all actions used by these actions
 		"commit/action.yml" "pr/action.yml" "action.yml"
 
 .PHONY: verify
-verify: format-check check test ## Verify project is in a good state
+verify: check test ## Verify project is in a good state
 
 ################################################################################
 ### Targets ####################################################################
